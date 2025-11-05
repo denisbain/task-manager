@@ -1,38 +1,13 @@
-import { useState } from "react";
+import { Link } from "expo-router";
+import { useTaskContext } from "./context/TasksContext";
 import "./global.css";
-const Tasks = [
-  {
-    id: 118836,
-    title: "Clark",
-    date: "2024-06-10",
-    time: "10:00 AM",
-    location: "Metropolis",
-    description: "Save the city from impending doom.",
-  },
-  {
-    id: 118837,
-    title: "Bruce",
-    date: "2024-06-11",
-    time: "9:00 PM",
-    location: "Gotham",
-    description: "Patrol the streets and fight crime.",
-  },
-];
 
 export default function Index() {
-  const [tasks, setTasks] = useState(Tasks);
-
-  function handleAddTask(newTask) {
-    setTasks([...tasks, newTask]);
-  }
-
-  function handleDeleteTask(taskId) {
-    setTasks(tasks.filter((task) => task.id !== taskId));
-  }
+  const { tasks, DeleteTask } = useTaskContext();
 
   return (
     <div className="app">
-      <TaskList onDelete={handleDeleteTask} tasks={tasks} />
+      <TaskList tasks={tasks} onDelete={DeleteTask} />
       <Button> Add Task </Button>
     </div>
   );
@@ -76,8 +51,10 @@ function TaskItem({ task, onDelete }) {
 
 function Button({ children }) {
   return (
-    <button className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
-      {children}
-    </button>
+    <Link href="/profile/addtask">
+      <button className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+        {children}
+      </button>
+    </Link>
   );
 }
